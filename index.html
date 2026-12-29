@@ -1735,7 +1735,7 @@ function muxMP4(vSamples,avcDesc,aSamples,aacDesc,audioCodec,audioDelta){
   return mp4Box("stbl",catBytes(parts))}
  function trak(isVideo,samples,entry,timescale,dur,id,w,h,chunks,offs){
   var hdlr=fullBox("hdlr",0,catBytes([u32s([0,isVideo?0x76696465:0x736f756e,0,0,0]),
-   new TextEncoder().encode(isVideo?"VideoHandler ":"SoundHandler ")]));
+   new TextEncoder().encode(isVideo?"VideoHandler�":"SoundHandler�")]));
   var mh=isVideo?fullBox("vmhd",1,u16s([0,0,0,0])):fullBox("smhd",0,u16s([0,0]));
   var dinf=mp4Box("dinf",mp4Box("dref",catBytes([new Uint8Array(4),u32s([1]),
    fullBox("url ",1,new Uint8Array(0))]))); 
